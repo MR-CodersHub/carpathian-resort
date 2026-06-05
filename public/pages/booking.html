@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reserve Your Retreat - Carpathian Resort & Spa</title>
+  <link rel="icon" href="../../assets/images/favicon.png">
+  <meta name="description" content="Book your custom eco-luxury lodges, forest steam spa packages, and alpine backcountry tours.">
+  
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            bg: {
+              primary: 'var(--bg-primary)',
+              secondary: 'var(--bg-secondary)',
+              tertiary: 'var(--bg-tertiary)',
+            },
+            text: {
+              primary: 'var(--text-primary)',
+              secondary: 'var(--text-secondary)',
+            },
+            accent: {
+              DEFAULT: 'var(--accent)',
+              hover: 'var(--accent-hover)',
+            },
+            border: {
+              color: 'var(--border-color)',
+            }
+          },
+          fontFamily: {
+            serif: ['Cormorant Garamond', 'serif'],
+            sans: ['Inter', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <link rel="stylesheet" href="../../src/css/style.css">
+</head>
+<body class="transition-colors duration-400">
+
+  <!-- Shared Navbar Placeholder -->
+  <div id="navbar-placeholder" data-path-prefix="../../"></div>
+
+  <!-- BOOKING CONTENT -->
+  <main class="relative py-16 px-6 lg:px-12 bg-bg-primary min-h-[85vh]">
+    <div class="dot-grid z-0"></div>
+
+    <div class="max-w-4xl mx-auto relative z-10">
+
+      <!-- BREADCRUMBS -->
+      <nav class="flex items-center gap-2 text-xs text-text-secondary mb-8 uppercase tracking-widest" aria-label="Breadcrumb">
+        <a href="../../index.html" class="hover:text-accent">Home</a>
+        <i data-lucide="chevron-right" class="w-3 h-3"></i>
+        <span class="text-text-primary">Booking Reservation</span>
+      </nav>
+
+      <!-- HEAD -->
+      <header class="mb-12">
+        <span class="text-xs uppercase font-bold tracking-widest text-accent mb-3 block">Reservation Desk</span>
+        <h1 class="font-serif text-4xl lg:text-5xl font-bold text-text-primary tracking-tight">
+          Reserve Your Alpine Retreat
+        </h1>
+        <p class="text-sm text-text-secondary mt-3 max-w-xl leading-relaxed">
+          Complete the details below to book eco-lodges, wilderness treks, or forest spa sessions. Your reservation will be registered and tracked in your member dashboard.
+        </p>
+      </header>
+
+      <!-- BOOKING FORM -->
+      <section class="card-glow rounded-lg bg-bg-secondary p-8 lg:p-10 border border-border-color">
+        <form id="booking-request-form" class="space-y-6" novalidate>
+          
+          <!-- Experience & Package Type -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+            <div class="flex flex-col">
+              <label for="booking-service" class="text-xs uppercase font-bold tracking-wider text-text-secondary mb-2">Select Experience / Service</label>
+              <select id="booking-service" class="w-full px-4 py-2.5 text-xs bg-bg-primary text-text-primary border border-border-color rounded focus:border-accent focus:outline-none transition-colors">
+                <option value="">-- Choose Experience --</option>
+                <option value="Luxury Eco-Lodge Cabins">Luxury Eco-Lodge Cabins</option>
+                <option value="Carpathian Wellness & Forest Spa">Carpathian Wellness & Forest Spa</option>
+                <option value="Misty Valley Gastronomy">Misty Valley Gastronomy</option>
+                <option value="Alpine Skiing & Snowboarding">Alpine Skiing & Snowboarding</option>
+                <option value="Guided Hikes & Wildlife Trails">Guided Hikes & Wildlife Trails</option>
+                <option value="Helicopter Alpine Flights">Helicopter Alpine Flights</option>
+                <option value="Pricing Plan">Custom Access Plan</option>
+              </select>
+            </div>
+
+            <div class="flex flex-col">
+              <label for="booking-tier" class="text-xs uppercase font-bold tracking-wider text-text-secondary mb-2">Package Tier / Rate Plan</label>
+              <input type="text" id="booking-tier" placeholder="e.g. Standard Cabin, Day Pass, Premium" 
+                class="w-full px-4 py-2.5 text-xs bg-bg-primary text-text-primary border border-border-color rounded focus:border-accent focus:outline-none transition-colors" />
+            </div>
+          </div>
+
+          <!-- Date and Guests -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+            <div class="flex flex-col">
+              <label for="booking-date" class="text-xs uppercase font-bold tracking-wider text-text-secondary mb-2">Check-in / Excursion Date</label>
+              <input type="date" id="booking-date" required 
+                class="w-full px-4 py-2.5 text-xs bg-bg-primary text-text-primary border border-border-color rounded focus:border-accent focus:outline-none transition-colors" />
+            </div>
+
+            <div class="flex flex-col">
+              <label for="booking-guests" class="text-xs uppercase font-bold tracking-wider text-text-secondary mb-2">Number of Guests</label>
+              <select id="booking-guests" class="w-full px-4 py-2.5 text-xs bg-bg-primary text-text-primary border border-border-color rounded focus:border-accent focus:outline-none transition-colors">
+                <option value="1">1 Guest</option>
+                <option value="2" selected>2 Guests</option>
+                <option value="3">3 Guests</option>
+                <option value="4">4 Guests</option>
+                <option value="5">5+ Guests</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- User Details -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-6">
+            <div class="flex flex-col sm:col-span-1">
+              <label for="booking-name" class="text-xs uppercase font-bold tracking-wider text-text-secondary mb-2">Full Name</label>
+              <input type="text" id="booking-name" placeholder="Stefan Zakarpatsky" required 
+                class="w-full px-4 py-2.5 text-xs bg-bg-primary text-text-primary border border-border-color rounded focus:border-accent focus:outline-none transition-colors" />
+            </div>
+
+            <div class="flex flex-col sm:col-span-1">
+              <label for="booking-email" class="text-xs uppercase font-bold tracking-wider text-text-secondary mb-2">Email Address</label>
+              <input type="email" id="booking-email" placeholder="stefan@gmail.com" required 
+                class="w-full px-4 py-2.5 text-xs bg-bg-primary text-text-primary border border-border-color rounded focus:border-accent focus:outline-none transition-colors" />
+            </div>
+
+            <div class="flex flex-col sm:col-span-1">
+              <label for="booking-phone" class="text-xs uppercase font-bold tracking-wider text-text-secondary mb-2">Phone Number</label>
+              <input type="tel" id="booking-phone" placeholder="+380 67 123 4567" required 
+                class="w-full px-4 py-2.5 text-xs bg-bg-primary text-text-primary border border-border-color rounded focus:border-accent focus:outline-none transition-colors" />
+            </div>
+          </div>
+
+          <!-- Special Requests -->
+          <div class="flex flex-col">
+            <label for="booking-requests" class="text-xs uppercase font-bold tracking-wider text-text-secondary mb-2">Special Requirements / Mountain Gear Needed</label>
+            <textarea id="booking-requests" rows="4" placeholder="Specify food allergies, ski shoe size, guides preference..." 
+              class="w-full px-4 py-2.5 text-xs bg-bg-primary text-text-primary border border-border-color rounded focus:border-accent focus:outline-none transition-colors"></textarea>
+          </div>
+
+          <!-- Submit Button -->
+          <button type="submit" class="btn-gold-glow w-full py-3 rounded font-semibold text-xs uppercase tracking-wider transition-all">
+            Confirm Reservation Request
+          </button>
+        </form>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Shared Footer Placeholder -->
+  <div id="footer-placeholder" data-path-prefix="../../"></div>
+
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="../../src/js/data.js"></script>
+  <script src="../../src/js/navbar.js"></script>
+  
+  <!-- Form Validation & Booking Handler Script -->
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      // 1. Pre-populate form fields using URL Query parameters
+      const params = new URLSearchParams(window.location.search);
+      const serviceParam = params.get("service");
+      const tierParam = params.get("tier");
+
+      const serviceSelect = document.getElementById("booking-service");
+      const tierInput = document.getElementById("booking-tier");
+
+      if (serviceParam) {
+        // Find match in options
+        for (let i = 0; i < serviceSelect.options.length; i++) {
+          if (serviceSelect.options[i].value.toLowerCase() === serviceParam.toLowerCase() || 
+              serviceSelect.options[i].text.toLowerCase().includes(serviceParam.toLowerCase())) {
+            serviceSelect.selectedIndex = i;
+            break;
+          }
+        }
+      }
+
+      if (tierParam) {
+        tierInput.value = decodeURIComponent(tierParam);
+      }
+
+      // Auto-fill logged user credentials if available
+      const currentUser = JSON.parse(localStorage.getItem("currentUser") || "null");
+      if (currentUser) {
+        document.getElementById("booking-name").value = currentUser.username || "";
+        document.getElementById("booking-email").value = currentUser.email || "";
+      }
+
+      // 2. Form Submission Handler with Client Side Validation
+      const form = document.getElementById("booking-request-form");
+      if (form) {
+        form.addEventListener("submit", (e) => {
+          e.preventDefault();
+
+          const serviceVal = serviceSelect.value;
+          const tierVal = tierInput.value.trim();
+          const dateInput = document.getElementById("booking-date");
+          const nameInput = document.getElementById("booking-name");
+          const emailInput = document.getElementById("booking-email");
+          const phoneInput = document.getElementById("booking-phone");
+
+          let hasErrors = false;
+
+          // Validate Service Selection
+          if (!serviceVal) {
+            showInputError(serviceSelect, "Please select a service experience.");
+            hasErrors = true;
+          } else {
+            clearInputError(serviceSelect);
+          }
+
+          // Validate Tier Selection
+          if (!tierVal) {
+            showInputError(tierInput, "Specify a pricing or tier plan.");
+            hasErrors = true;
+          } else {
+            clearInputError(tierInput);
+          }
+
+          // Validate Date (must be present)
+          if (!dateInput.value) {
+            showInputError(dateInput, "Please select an alpine booking date.");
+            hasErrors = true;
+          } else {
+            clearInputError(dateInput);
+          }
+
+          // Validate Name
+          if (nameInput.value.trim().length < 3) {
+            showInputError(nameInput, "Name must be at least 3 characters.");
+            hasErrors = true;
+          } else {
+            clearInputError(nameInput);
+          }
+
+          // Validate Email
+          if (!validateEmail(emailInput.value.trim())) {
+            showInputError(emailInput, "Enter a valid email address.");
+            hasErrors = true;
+          } else {
+            clearInputError(emailInput);
+          }
+
+          // Validate Phone
+          if (phoneInput.value.trim().length < 7) {
+            showInputError(phoneInput, "Enter a valid phone number (min 7 digits).");
+            hasErrors = true;
+          } else {
+            clearInputError(phoneInput);
+          }
+
+          if (hasErrors) return;
+
+          // Save Booking into user bookings list
+          const bookings = JSON.parse(localStorage.getItem("userBookings") || "[]");
+          const newBooking = {
+            id: Date.now().toString(),
+            title: serviceVal,
+            tier: tierVal,
+            date: new Date(dateInput.value).toLocaleDateString(),
+            status: "Confirmed"
+          };
+          bookings.unshift(newBooking);
+          localStorage.setItem("userBookings", JSON.stringify(bookings));
+
+          // Log recent activity
+          if (window.logRecentActivity) {
+            window.logRecentActivity("Booked Service", `Reserved ${serviceVal} (${tierVal}) for ${newBooking.date}`);
+          }
+
+          // Show Toast notification
+          if (window.showToast) {
+            window.showToast("Booking Confirmed!", `Successfully booked ${serviceVal} for ${newBooking.date}`, "success");
+          }
+
+          // Redirect to user dashboard after 1.5 seconds
+          setTimeout(() => {
+            window.location.href = "../../auth/user/user-dashboard.html";
+          }, 1500);
+        });
+      }
+    });
+
+    function validateEmail(email) {
+      const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      return re.test(email);
+    }
+
+    function showInputError(inputEl, message) {
+      inputEl.classList.add("border-red-500", "focus:border-red-500");
+      inputEl.classList.remove("border-border-color", "focus:border-accent");
+      
+      let errorEl = inputEl.parentElement.querySelector(".validation-error");
+      if (!errorEl) {
+        errorEl = document.createElement("p");
+        errorEl.className = "validation-error text-xs text-red-400 mt-1 flex items-center gap-1";
+        inputEl.parentElement.appendChild(errorEl);
+      }
+      errorEl.innerHTML = `<i data-lucide="alert-circle" class="w-3.5 h-3.5"></i> ${message}`;
+      lucide.createIcons();
+    }
+
+    function clearInputError(inputEl) {
+      inputEl.classList.remove("border-red-500", "focus:border-red-500");
+      inputEl.classList.add("border-border-color", "focus:border-accent");
+      const errorEl = inputEl.parentElement.querySelector(".validation-error");
+      if (errorEl) {
+        errorEl.remove();
+      }
+    }
+  </script>
+</body>
+</html>

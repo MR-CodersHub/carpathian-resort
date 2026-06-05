@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pricing Plans & Booking Packages - Carpathian Resort</title>
+  <link rel="icon" href="../../assets/images/favicon.png">
+  <meta name="description" content="View pricing options for lodging passes, spa packages, backcountry skiing, and elite mountaintop tours.">
+  
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            bg: {
+              primary: 'var(--bg-primary)',
+              secondary: 'var(--bg-secondary)',
+              tertiary: 'var(--bg-tertiary)',
+            },
+            text: {
+              primary: 'var(--text-primary)',
+              secondary: 'var(--text-secondary)',
+            },
+            accent: {
+              DEFAULT: 'var(--accent)',
+              hover: 'var(--accent-hover)',
+            },
+            border: {
+              color: 'var(--border-color)',
+            }
+          },
+          fontFamily: {
+            serif: ['Cormorant Garamond', 'serif'],
+            sans: ['Inter', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <link rel="stylesheet" href="../../src/css/style.css">
+</head>
+<body class="transition-colors duration-400">
+
+  <!-- Shared Navbar Placeholder -->
+  <div id="navbar-placeholder" data-path-prefix="../../"></div>
+
+  <!-- PRICING CONTENT -->
+  <main class="relative py-16 px-6 lg:px-12 bg-bg-primary">
+    <div class="dot-grid z-0"></div>
+
+    <div class="max-w-7xl mx-auto relative z-10">
+
+      <!-- BREADCRUMBS -->
+      <nav class="flex items-center gap-2 text-xs text-text-secondary mb-8 uppercase tracking-widest" aria-label="Breadcrumb">
+        <a href="../../index.html" class="hover:text-accent">Home</a>
+        <i data-lucide="chevron-right" class="w-3 h-3"></i>
+        <span class="text-text-primary">Pricing</span>
+      </nav>
+
+      <!-- HEAD -->
+      <header class="max-w-3xl mb-16">
+        <span class="text-xs uppercase font-bold tracking-widest text-accent mb-3 block">Resort Rates</span>
+        <h1 class="font-serif text-5xl font-bold text-text-primary tracking-tight">
+          Wilderness Access Packages
+        </h1>
+        <p class="text-sm text-text-secondary mt-4 leading-relaxed">
+          From basic day visits to all-inclusive mountaintop expeditions, choose a package that fits your alpine goals. Transparent rates, zero hidden commissions.
+        </p>
+      </header>
+
+      <!-- PLANS GRID -->
+      <section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-24">
+        
+        <!-- Plan 1 -->
+        <div class="card-glow rounded-lg bg-bg-secondary p-6 border border-border-color flex flex-col justify-between">
+          <div>
+            <h3 class="font-serif text-xl font-bold text-text-primary mb-1">Day Pass</h3>
+            <p class="text-xs text-text-secondary">Perfect for quick slope visits or local hikers.</p>
+            <div class="my-6">
+              <span class="text-4xl font-serif text-accent font-bold">$45</span>
+              <span class="text-xs text-text-secondary">/ day</span>
+            </div>
+            <ul class="space-y-3 border-t border-border-color/50 pt-6 text-xs text-text-secondary">
+              <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-accent"></i> Access to all ski lifts</li>
+              <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-accent"></i> Slope side locker storage</li>
+              <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-accent"></i> Basic avalanche briefings</li>
+              <li class="text-text-secondary/50 line-through flex items-center gap-2"><i data-lucide="x" class="w-4 h-4"></i> Chalet lodging</li>
+            </ul>
+          </div>
+          <button onclick="bookService('Pricing Plan', 'Day Pass')" class="btn-outline-gold w-full mt-8 py-2.5 rounded font-medium text-xs uppercase tracking-wider transition-colors">
+            Book Pass
+          </button>
+        </div>
+
+        <!-- Plan 2 -->
+        <div class="card-glow rounded-lg bg-bg-secondary p-6 border border-border-color flex flex-col justify-between">
+          <div>
+            <h3 class="font-serif text-xl font-bold text-text-primary mb-1">Weekend Escape</h3>
+            <p class="text-xs text-text-secondary">Ideal for cozy mountain getaways.</p>
+            <div class="my-6">
+              <span class="text-4xl font-serif text-accent font-bold">$490</span>
+              <span class="text-xs text-text-secondary">/ 2 nights</span>
+            </div>
+            <ul class="space-y-3 border-t border-border-color/50 pt-6 text-xs text-text-secondary">
+              <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-accent"></i> Standard Chalet cabin lodging</li>
+              <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-accent"></i> Organic breakfast buffet</li>
+              <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-accent"></i> 1 Session at Forest Spa</li>
+              <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-accent"></i> Basic ski equipment rental</li>
+            </ul>
+          </div>
+          <button onclick="bookService('Pricing Plan', 'Weekend Escape')" class="btn-outline-gold w-full mt-8 py-2.5 rounded font-medium text-xs uppercase tracking-wider transition-colors">
+            Book Escape
+          </button>
+        </div>
+
+        <!-- Plan 3 (Highlighted) -->
+        <div class="card-glow rounded-lg bg-bg-secondary p-6 border-2 border-accent relative flex flex-col justify-between shadow-2xl">
+          <span class="absolute -top-3 right-6 bg-accent text-bg-primary text-[9px] uppercase font-bold tracking-widest px-3 py-1 rounded">
+            Best Value
+          </span>
+          <div>
+            <h3 class="font-serif text-xl font-bold text-text-primary mb-1">Week Wilderness</h3>
+            <p class="text-xs text-text-secondary">Deep immersion into Carpathian life.</p>
+            <div class="my-6">
+              <span class="text-4xl font-serif text-accent font-bold">$1,450</span>
+              <span class="text-xs text-text-secondary">/ 6 nights</span>
+            </div>
+            <ul class="space-y-3 border-t border-border-color/50 pt-6 text-xs text-text-secondary">
+              <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-accent"></i> Premium duplex chalet lodging</li>
+              <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-accent"></i> Fully customizable gourmet dining</li>
+              <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-accent"></i> Daily Spa & Chan cauldron access</li>
+              <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-accent"></i> Private backcountry ski guide</li>
+            </ul>
+          </div>
+          <button onclick="bookService('Pricing Plan', 'Week Wilderness')" class="btn-gold-glow w-full mt-8 py-2.5 rounded font-medium text-xs uppercase tracking-wider transition-colors">
+            Reserve Week
+          </button>
+        </div>
+
+        <!-- Plan 4 -->
+        <div class="card-glow rounded-lg bg-bg-secondary p-6 border border-border-color flex flex-col justify-between">
+          <div>
+            <h3 class="font-serif text-xl font-bold text-text-primary mb-1">Elite Alpine Club</h3>
+            <p class="text-xs text-text-secondary">Ultra premium custom luxury.</p>
+            <div class="my-6">
+              <span class="text-4xl font-serif text-accent font-bold">$3,900</span>
+              <span class="text-xs text-text-secondary">/ 6 nights</span>
+            </div>
+            <ul class="space-y-3 border-t border-border-color/50 pt-6 text-xs text-text-secondary">
+              <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-accent"></i> Elite panoramic chalet lodging</li>
+              <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-accent"></i> 1 Private helicopter mountain tour</li>
+              <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-accent"></i> Personal chef & mountain guide</li>
+              <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-accent"></i> VIP customized airport transfers</li>
+            </ul>
+          </div>
+          <button onclick="bookService('Pricing Plan', 'Elite Alpine Club')" class="btn-outline-gold w-full mt-8 py-2.5 rounded font-medium text-xs uppercase tracking-wider transition-colors">
+            Inquire Club
+          </button>
+        </div>
+
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Shared Footer Placeholder -->
+  <div id="footer-placeholder" data-path-prefix="../../"></div>
+
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="../../src/js/data.js"></script>
+  <script src="../../src/js/navbar.js"></script>
+  <script src="../../src/js/blog.js"></script>
+</body>
+</html>

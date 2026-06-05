@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>User Portal - Carpathian Resort</title>
+  <link rel="icon" href="../../assets/images/favicon.png">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            bg: {
+              primary: 'var(--bg-primary)',
+              secondary: 'var(--bg-secondary)',
+              tertiary: 'var(--bg-tertiary)',
+            },
+            text: {
+              primary: 'var(--text-primary)',
+              secondary: 'var(--text-secondary)',
+            },
+            accent: {
+              DEFAULT: 'var(--accent)',
+              hover: 'var(--accent-hover)',
+            },
+            border: {
+              color: 'var(--border-color)',
+            }
+          },
+          fontFamily: {
+            serif: ['Cormorant Garamond', 'serif'],
+            sans: ['Inter', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <link rel="stylesheet" href="../../src/css/style.css">
+</head>
+<body class="transition-colors duration-400">
+
+
+  <!-- USER DASHBOARD VIEW -->
+  <main id="user-dashboard-view" class="relative py-12 px-6 lg:px-12 bg-bg-primary min-h-[85vh]">
+    <div class="dot-grid z-0"></div>
+
+    <div class="max-w-7xl mx-auto relative z-10 space-y-10">
+
+      <!-- BREADCRUMBS -->
+      <nav class="flex items-center gap-2 text-xs text-text-secondary uppercase tracking-widest" aria-label="Breadcrumb">
+        <a href="../../index.html" class="hover:text-accent">Home</a>
+        <i data-lucide="chevron-right" class="w-3 h-3"></i>
+        <span class="text-text-primary">Explorer Dashboard</span>
+      </nav>
+
+      <!-- HEAD -->
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-6 border-b border-border-color pb-6">
+        <div>
+          <span class="text-xs uppercase font-bold tracking-widest text-accent block">Alpine Member Portal</span>
+          <h1 class="font-serif text-4xl font-bold text-text-primary mt-1" id="user-welcome-banner">Welcome back, Guest!</h1>
+        </div>
+        
+        <div class="flex items-center gap-3">
+          <a href="../../public/pages/services.html" class="btn-gold-glow px-4 py-2 text-xs font-semibold uppercase tracking-wider rounded transition-colors flex items-center gap-1">
+            <i data-lucide="plus" class="w-3.5 h-3.5"></i> Book New Experience
+          </a>
+        </div>
+      </div>
+
+      <!-- GRID LAYOUT -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        
+        <!-- Left Column: Personal info & Bookings -->
+        <section class="lg:col-span-8 space-y-8">
+          
+          <!-- Bookings -->
+          <div class="space-y-4">
+            <h3 class="font-serif text-2xl font-bold text-text-primary border-b border-border-color pb-3">My Confirmed Bookings</h3>
+            <div id="user-bookings-list" class="space-y-4">
+              <!-- Rendered dynamically via dashboard.js -->
+            </div>
+          </div>
+
+        </section>
+
+        <!-- Right Column: Details & Log feed -->
+        <section class="lg:col-span-4 space-y-8">
+          
+          <!-- Member profile card -->
+          <div class="card-glow rounded-lg bg-bg-secondary p-6 border border-border-color space-y-4">
+            <h3 class="font-serif text-xl font-bold text-text-primary border-b border-border-color/50 pb-2">Member Profile</h3>
+            <div class="space-y-3 text-xs text-text-secondary">
+              <div class="flex justify-between">
+                <span>Display Name</span>
+                <span class="font-medium text-text-primary" id="user-details-name">--</span>
+              </div>
+              <div class="flex justify-between">
+                <span>Registered Email</span>
+                <span class="font-medium text-text-primary" id="user-details-email">--</span>
+              </div>
+              <div class="flex justify-between">
+                <span>Access Level</span>
+                <span class="font-medium text-accent" id="user-details-role">--</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Browsing and Action log -->
+          <div class="card-glow rounded-lg bg-bg-secondary p-6 border border-border-color space-y-4">
+            <h3 class="font-serif text-xl font-bold text-text-primary border-b border-border-color/50 pb-2">My Activity History</h3>
+            <div id="user-browsing-list" class="space-y-3">
+              <!-- Injected dynamically -->
+            </div>
+            <button onclick="if(confirm('Are you sure you want to clear your local logs?')) { localStorage.setItem('recentActivities', JSON.stringify([])); location.reload(); }" 
+              class="text-[10px] uppercase font-bold tracking-wider text-red-400 hover:text-red-300 flex items-center gap-1 pt-2">
+              <i data-lucide="trash-2" class="w-3.5 h-3.5"></i> Clear Browsing Logs
+            </button>
+          </div>
+
+        </section>
+
+      </div>
+
+    </div>
+  </main>
+
+
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="../../src/js/data.js"></script>
+  <script src="../../src/js/navbar.js"></script>
+  <script src="../../src/js/dashboard.js"></script>
+</body>
+</html>

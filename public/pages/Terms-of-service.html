@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Terms of Service - Carpathian Resort & Spa</title>
+  <link rel="icon" href="../../assets/images/favicon.png">
+  
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            bg: {
+              primary: 'var(--bg-primary)',
+              secondary: 'var(--bg-secondary)',
+              tertiary: 'var(--bg-tertiary)',
+            },
+            text: {
+              primary: 'var(--text-primary)',
+              secondary: 'var(--text-secondary)',
+            },
+            accent: {
+              DEFAULT: 'var(--accent)',
+              hover: 'var(--accent-hover)',
+            },
+            border: {
+              color: 'var(--border-color)',
+            }
+          },
+          fontFamily: {
+            serif: ['Cormorant Garamond', 'serif'],
+            sans: ['Inter', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <link rel="stylesheet" href="../../src/css/style.css">
+</head>
+<body class="transition-colors duration-400">
+
+  <!-- Shared Navbar Placeholder -->
+  <div id="navbar-placeholder" data-path-prefix="../../"></div>
+
+  <!-- TERMS OF SERVICE CONTENT -->
+  <main class="relative py-16 px-6 lg:px-12 bg-bg-primary">
+    <div class="dot-grid z-0"></div>
+
+    <div class="max-w-4xl mx-auto relative z-10">
+      
+      <!-- BREADCRUMBS -->
+      <nav class="flex items-center gap-2 text-xs text-text-secondary mb-8 uppercase tracking-widest" aria-label="Breadcrumb">
+        <a href="../../index.html" class="hover:text-accent">Home</a>
+        <i data-lucide="chevron-right" class="w-3 h-3"></i>
+        <span class="text-text-primary">Terms of Service</span>
+      </nav>
+
+      <!-- HEAD -->
+      <header class="mb-12">
+        <h1 class="font-serif text-4xl lg:text-5xl font-bold text-text-primary tracking-tight mb-2">Terms of Service</h1>
+        <p class="text-xs text-text-secondary uppercase tracking-widest">Effective Date: June 1, 2026</p>
+      </header>
+
+      <!-- LEGAL BODY -->
+      <section class="card-glow rounded-lg bg-bg-secondary p-8 lg:p-10 border border-border-color space-y-6 text-sm text-text-secondary leading-relaxed">
+        <div>
+          <h3 class="font-serif text-xl font-bold text-text-primary mb-2">1. Scope of Use</h3>
+          <p>
+            By entering our mountain properties and accessing online booking systems, you agree to comply with local national reserve protection guidelines, avalanche hazard zoning laws, and backcountry registration ordinances.
+          </p>
+        </div>
+
+        <div>
+          <h3 class="font-serif text-xl font-bold text-text-primary mb-2">2. Booking Cancellations</h3>
+          <p>
+            Lodging and helicopter charters are fully refundable up to 7 days before check-in date. Cancellations occurring under 7 days are subject to a 50% reservation fee due to high seasonal demands.
+          </p>
+        </div>
+
+        <div>
+          <h3 class="font-serif text-xl font-bold text-text-primary mb-2">3. Mountain Hazard Waiver</h3>
+          <p>
+            Nature sports (skiing, backcountry freeriding, climbing, helicopter touring) carry inherent environmental risks. Guests participating in guided or unguided excursions assume all liability for personal safety, and are required to carry professional rescue gear where marked.
+          </p>
+        </div>
+
+        <div>
+          <h3 class="font-serif text-xl font-bold text-text-primary mb-2">4. Property Restrictions</h3>
+          <p>
+            In order to preserve primeval spruce habitats, guests are strictly prohibited from open campfires outside designated stone fire circles, discharging garbage, or disturbing native animal reservations.
+          </p>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Shared Footer Placeholder -->
+  <div id="footer-placeholder" data-path-prefix="../../"></div>
+
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="../../src/js/data.js"></script>
+  <script src="../../src/js/navbar.js"></script>
+  <script src="../../src/js/blog.js"></script>
+</body>
+</html>

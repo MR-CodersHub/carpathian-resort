@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About Us - Our Story & Team - Carpathian Resort & Spa</title>
+  <link rel="icon" href="../../assets/images/favicon.png">
+  <meta name="description" content="Discover the origins of our eco-resort, our sustainable mission in the Carpathians, and meet our team.">
+  
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            bg: {
+              primary: 'var(--bg-primary)',
+              secondary: 'var(--bg-secondary)',
+              tertiary: 'var(--bg-tertiary)',
+            },
+            text: {
+              primary: 'var(--text-primary)',
+              secondary: 'var(--text-secondary)',
+            },
+            accent: {
+              DEFAULT: 'var(--accent)',
+              hover: 'var(--accent-hover)',
+            },
+            border: {
+              color: 'var(--border-color)',
+            }
+          },
+          fontFamily: {
+            serif: ['Cormorant Garamond', 'serif'],
+            sans: ['Inter', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <link rel="stylesheet" href="../../src/css/style.css">
+</head>
+<body class="transition-colors duration-400">
+
+  <!-- Shared Navbar Placeholder -->
+  <div id="navbar-placeholder" data-path-prefix="../../"></div>
+
+  <!-- ABOUT PAGE CONTENT -->
+  <main class="relative py-16 px-6 lg:px-12 bg-bg-primary">
+    <div class="dot-grid z-0"></div>
+
+    <div class="max-w-7xl mx-auto relative z-10">
+      
+      <!-- BREADCRUMBS -->
+      <nav class="flex items-center gap-2 text-xs text-text-secondary mb-8 uppercase tracking-widest" aria-label="Breadcrumb">
+        <a href="../../index.html" class="hover:text-accent">Home</a>
+        <i data-lucide="chevron-right" class="w-3 h-3"></i>
+        <span class="text-text-primary">About Us</span>
+      </nav>
+
+      <!-- HERO TITLE -->
+      <header class="max-w-3xl mb-16">
+        <span class="text-xs uppercase font-bold tracking-widest text-accent mb-3 block">01 / Introduction</span>
+        <h1 class="font-serif text-5xl lg:text-6xl font-bold text-text-primary tracking-tight leading-tight">
+          Pioneering Sustainable Mountain Luxury
+        </h1>
+        <p class="text-sm text-text-secondary mt-4 leading-relaxed">
+          Founded by a collective of conservationists and skiers, Carpathian Resort & Spa stands as a testament to the fact that high-end hospitality can coexist with raw, untouched wilderness.
+        </p>
+      </header>
+
+      <!-- COMPANY OVERVIEW / STORY -->
+      <section class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center mb-24">
+        <div>
+          <h2 class="font-serif text-3xl font-bold text-text-primary mb-6">Our Story in the Valley</h2>
+          <p class="text-sm text-text-secondary leading-relaxed mb-4">
+            It started as a small dream in a snowed-in mountain cabin. We saw the rapid commercialization of global alpine resorts and wanted to build something different: a place where guests could unplug in total comfort, while their presence actually helped restore local forest habitats.
+          </p>
+          <p class="text-sm text-text-secondary leading-relaxed">
+            Today, our lodge systems run completely off-grid using advanced thermal heat exchangers. We fund wildlife research campaigns in the national park, provide stable work for over 45 Hutsul craftspeople and mountain safety guides, and cultivate organic farm ingredients directly in our local valley.
+          </p>
+        </div>
+        <div class="relative">
+          <img src="https://images.unsplash.com/photo-1473448912268-2022ce9509d8?auto=format&fit=crop&w=800&q=80" 
+               alt="Pine forests in mist" 
+               class="w-full h-[300px] object-cover rounded-lg border border-border-color shadow-2xl" />
+        </div>
+      </section>
+
+      <!-- MISSION & VISION SECTIONS (Explicit Side-by-side) -->
+      <section class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-24">
+        <div class="card-glow p-8 bg-bg-secondary border border-border-color rounded space-y-3">
+          <div class="w-10 h-10 rounded bg-accent/15 flex items-center justify-center text-accent">
+            <i data-lucide="leaf" class="w-5 h-5"></i>
+          </div>
+          <h3 class="font-serif text-2xl font-bold text-text-primary">Our Mission Statement</h3>
+          <p class="text-xs text-text-secondary leading-relaxed">
+            To provide high-end, regenerative tourism experiences that actively protect the Carpathian biosphere reserves, promote local Hutsul heritage, and support community development.
+          </p>
+        </div>
+
+        <div class="card-glow p-8 bg-bg-secondary border border-border-color rounded space-y-3">
+          <div class="w-10 h-10 rounded bg-accent/15 flex items-center justify-center text-accent">
+            <i data-lucide="sun" class="w-5 h-5"></i>
+          </div>
+          <h3 class="font-serif text-2xl font-bold text-text-primary">Our Vision Statement</h3>
+          <p class="text-xs text-text-secondary leading-relaxed">
+            To establish the ultimate global standard for carbon-neutral luxury resorts, demonstrating that ecological harmony can enhance premium travel comfort and safety.
+          </p>
+        </div>
+      </section>
+
+      <!-- TIMELINE / JOURNEY MILESTONES -->
+      <section class="mb-24 border-t border-border-color/50 pt-16">
+        <div class="max-w-2xl mb-12">
+          <span class="text-xs uppercase font-bold tracking-widest text-accent mb-2 block">Our Journey</span>
+          <h2 class="font-serif text-3xl font-bold text-text-primary">Historical Milestones</h2>
+        </div>
+        <div class="space-y-8">
+          <div class="flex gap-6">
+            <span class="font-serif text-xl font-bold text-accent">2021</span>
+            <div class="space-y-1">
+              <h4 class="font-semibold text-text-primary text-sm">Resort Founding</h4>
+              <p class="text-xs text-text-secondary">Three guides register the resort and construct the initial base log cabin camp in Dragobrat.</p>
+            </div>
+          </div>
+          <div class="flex gap-6 border-t border-border-color/50 pt-6">
+            <span class="font-serif text-xl font-bold text-accent">2023</span>
+            <div class="space-y-1">
+              <h4 class="font-semibold text-text-primary text-sm">Off-Grid Transition</h4>
+              <p class="text-xs text-text-secondary">Installed our signature geothermal wood-fired cauldrons (Chany) and solar grid layers.</p>
+            </div>
+          </div>
+          <div class="flex gap-6 border-t border-border-color/50 pt-6">
+            <span class="font-serif text-xl font-bold text-accent">2026</span>
+            <div class="space-y-1">
+              <h4 class="font-semibold text-text-primary text-sm">Air Charter & Global Recognition</h4>
+              <p class="text-xs text-text-secondary">Built the private resort helipad and introduced certified backcountry freeride safety trails.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TEAM SECTION -->
+      <section class="mb-24">
+        <div class="text-center max-w-2xl mx-auto mb-16">
+          <span class="text-xs uppercase font-bold tracking-widest text-accent mb-4 block">02 / Team</span>
+          <h2 class="font-serif text-4xl font-bold text-text-primary">Our Mountain Guides & Founders</h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+          
+          <!-- Team 1 -->
+          <div class="card-glow rounded-lg bg-bg-secondary p-6 text-center border border-border-color">
+            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=300&h=300&q=80" 
+                 alt="Taras Hutsul" 
+                 class="w-24 h-24 rounded-full object-cover mx-auto mb-4 border-2 border-accent" />
+            <h3 class="font-serif text-xl font-bold text-text-primary">Taras Hutsul</h3>
+            <p class="text-xs text-accent uppercase tracking-widest mb-3">Co-Founder & Head Guide</p>
+            <p class="text-xs text-text-secondary leading-relaxed">A certified mountaineering and avalanche safety expert with 15+ years experience tracking Dragobrat backcountry.</p>
+          </div>
+
+          <!-- Team 2 -->
+          <div class="card-glow rounded-lg bg-bg-secondary p-6 text-center border border-border-color">
+            <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=300&h=300&q=80" 
+                 alt="Olena Svydovets" 
+                 class="w-24 h-24 rounded-full object-cover mx-auto mb-4 border-2 border-accent" />
+            <h3 class="font-serif text-xl font-bold text-text-primary">Olena Svydovets</h3>
+            <p class="text-xs text-accent uppercase tracking-widest mb-3">Co-Founder & Sustainability Dir.</p>
+            <p class="text-xs text-text-secondary leading-relaxed">Formulated our off-grid waste programs and coordinates local sheepfold farming cooperatives.</p>
+          </div>
+
+          <!-- Team 3 -->
+          <div class="card-glow rounded-lg bg-bg-secondary p-6 text-center border border-border-color">
+            <img src="https://images.unsplash.com/photo-1492562080023-ab3db95bfbce?auto=format&fit=crop&w=300&h=300&q=80" 
+                 alt="Chef Taras Chornohora" 
+                 class="w-24 h-24 rounded-full object-cover mx-auto mb-4 border-2 border-accent" />
+            <h3 class="font-serif text-xl font-bold text-text-primary">Taras Chornohora</h3>
+            <p class="text-xs text-accent uppercase tracking-widest mb-3">Head Executive Chef</p>
+            <p class="text-xs text-text-secondary leading-relaxed">Redesigns traditional Hutsul cooking using wood fire fires and fresh organic elements.</p>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- TESTIMONIALS (Client Feedback) -->
+      <section class="border-t border-border-color pt-24 mb-16">
+        <div class="max-w-4xl mx-auto text-center">
+          <span class="text-xs uppercase font-bold tracking-widest text-accent mb-4 block">03 / Testimonials</span>
+          <h2 class="font-serif text-4xl font-bold text-text-primary mb-12">What Our Guests Say</h2>
+          
+          <div class="relative py-8 px-6 bg-bg-secondary/40 border border-border-color rounded-lg">
+            <i data-lucide="quote" class="w-10 h-10 text-accent/20 mx-auto mb-4"></i>
+            <blockquote class="text-lg font-serif italic text-text-primary mb-6">
+              "Carpathian Resort is a masterpiece. Resting in the outdoor geothermal cauldron after a day of backcountry snowboarding, with a warm mug of mountain tea in hand, is an experience I will never forget."
+            </blockquote>
+            <p class="text-xs uppercase tracking-widest font-semibold text-text-primary">Marcus Vance</p>
+            <p class="text-[10px] text-text-secondary uppercase">London, UK • Guest in 2025</p>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Shared Footer Placeholder -->
+  <div id="footer-placeholder" data-path-prefix="../../"></div>
+
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="../../src/js/data.js"></script>
+  <script src="../../src/js/navbar.js"></script>
+  <script src="../../src/js/blog.js"></script>
+</body>
+</html>

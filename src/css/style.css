@@ -1,0 +1,178 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600;700&display=swap');
+
+:root {
+  /* Dark Mode (River & Forest Luxury Palette) */
+  --bg-primary: #082835;     /* Slate Black */
+  --bg-secondary: #0a4853;   /* River Rock */
+  --bg-tertiary: #2e5305;    /* Moss Green */
+  --text-primary: #f4f6f5;   /* Soft Off-White */
+  --text-secondary: #85b4c8; /* River Blue */
+  --accent: #85b4c8;         /* River Blue */
+  --accent-rgb: 133, 180, 200;
+  --accent-hover: #667e5c;   /* Sage Green */
+  --border-color: rgba(133, 180, 200, 0.15);
+  --card-bg: rgba(10, 72, 83, 0.7);
+  --dot-color: rgba(133, 180, 200, 0.15);
+  --grid-line-color: rgba(102, 126, 92, 0.15); /* Sage Green Tint */
+}
+
+html.light {
+  /* Light Mode (Alpine River Palette) */
+  --bg-primary: #f0f4f6;     /* Light tint of River Blue */
+  --bg-secondary: #ffffff;
+  --bg-tertiary: #d0dfe5;    /* Pale River Blue */
+  --text-primary: #082835;   /* Slate Black */
+  --text-secondary: #506a75;
+  --accent: #0a4853;         /* River Rock */
+  --accent-rgb: 10, 72, 83;
+  --accent-hover: #082835;   /* Slate Black */
+  --border-color: rgba(10, 72, 83, 0.15);
+  --card-bg: rgba(255, 255, 255, 0.85);
+  --dot-color: rgba(10, 72, 83, 0.15);
+  --grid-line-color: rgba(10, 72, 83, 0.08);
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  transition: background-color 0.4s ease, color 0.4s ease;
+  min-height: 100vh;
+}
+
+h1, h2, h3, h4, h5, h6, .font-serif {
+  font-family: 'Cormorant Garamond', serif;
+}
+
+/* Dot Grid Overlay matching Reference Design */
+.dot-grid {
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(var(--dot-color) 1.5px, transparent 1.5px);
+  background-size: 40px 40px;
+  background-position: center;
+  pointer-events: none;
+}
+
+/* Thin topogeodesic grid lines */
+.grid-line-h {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background-color: var(--grid-line-color);
+  pointer-events: none;
+}
+
+.grid-line-v {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background-color: var(--grid-line-color);
+  pointer-events: none;
+}
+
+/* Toast container styling */
+#toast-container {
+  position: fixed;
+  bottom: 2rem;
+  right: 2rem;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  pointer-events: none;
+}
+
+.toast {
+  pointer-events: auto;
+  background: var(--bg-secondary);
+  border: 1px solid var(--accent);
+  color: var(--text-primary);
+  padding: 1rem 1.5rem;
+  border-radius: 4px;
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.3);
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-width: 300px;
+  max-width: 450px;
+  transform: translateY(20px);
+  opacity: 0;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.toast.show {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+/* Skeleton Loading Animation */
+.skeleton {
+  background: linear-gradient(
+    90deg,
+    var(--bg-tertiary) 25%,
+    var(--bg-secondary) 50%,
+    var(--bg-tertiary) 75%
+  );
+  background-size: 200% 100%;
+  animation: loading-skeleton 1.5s infinite;
+}
+
+@keyframes loading-skeleton {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+/* Custom Glow Buttons */
+.btn-gold-glow {
+  background-color: var(--accent);
+  color: #082835 !important;
+  font-weight: 500;
+  box-shadow: 0 0 15px rgba(var(--accent-rgb), 0.2);
+  transition: all 0.3s ease;
+}
+
+.btn-gold-glow:hover {
+  background-color: var(--accent-hover);
+  color: #ffffff !important;
+  box-shadow: 0 0 25px rgba(var(--accent-rgb), 0.4);
+  transform: translateY(-1px);
+}
+
+.btn-outline-gold {
+  border: 1px solid var(--accent);
+  color: var(--accent);
+  transition: all 0.3s ease;
+}
+
+.btn-outline-gold:hover {
+  background-color: var(--accent);
+  color: #082835 !important;
+  box-shadow: 0 0 15px rgba(var(--accent-rgb), 0.2);
+}
+
+/* Custom premium card border glow */
+.card-glow {
+  border: 1px solid var(--border-color);
+  background: var(--card-bg);
+  backdrop-filter: blur(8px);
+  transition: all 0.3s ease;
+}
+
+.card-glow:hover {
+  border-color: var(--accent);
+  box-shadow: 0 0 20px rgba(var(--accent-rgb), 0.1);
+  transform: translateY(-2px);
+}
+
+/* Accessibility: focus ring indicator */
+*:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}

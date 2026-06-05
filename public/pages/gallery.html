@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gallery - Bento Grid Visuals - Carpathian Resort</title>
+  <link rel="icon" href="../../assets/images/favicon.png">
+  <meta name="description" content="Immerse yourself in our premium eco-lodges, geothermal spas, extreme skiing, and wild landscapes.">
+  
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            bg: {
+              primary: 'var(--bg-primary)',
+              secondary: 'var(--bg-secondary)',
+              tertiary: 'var(--bg-tertiary)',
+            },
+            text: {
+              primary: 'var(--text-primary)',
+              secondary: 'var(--text-secondary)',
+            },
+            accent: {
+              DEFAULT: 'var(--accent)',
+              hover: 'var(--accent-hover)',
+            },
+            border: {
+              color: 'var(--border-color)',
+            }
+          },
+          fontFamily: {
+            serif: ['Cormorant Garamond', 'serif'],
+            sans: ['Inter', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <link rel="stylesheet" href="../../src/css/style.css">
+</head>
+<body class="transition-colors duration-400">
+
+  <!-- Shared Navbar Placeholder -->
+  <div id="navbar-placeholder" data-path-prefix="../../"></div>
+
+  <!-- GALLERY MAIN CONTENT -->
+  <main class="relative py-16 px-6 lg:px-12 bg-bg-primary min-h-[85vh]">
+    <div class="dot-grid z-0"></div>
+
+    <div class="max-w-7xl mx-auto relative z-10 space-y-12">
+
+      <!-- BREADCRUMBS -->
+      <nav class="flex items-center gap-2 text-xs text-text-secondary mb-8 uppercase tracking-widest" aria-label="Breadcrumb">
+        <a href="../../index.html" class="hover:text-accent">Home</a>
+        <i data-lucide="chevron-right" class="w-3 h-3"></i>
+        <span class="text-text-primary">Gallery</span>
+      </nav>
+
+      <!-- HEAD -->
+      <header class="max-w-3xl">
+        <span class="text-xs uppercase font-bold tracking-widest text-accent mb-3 block">Alpine Portfolio</span>
+        <h1 class="font-serif text-5xl font-bold text-text-primary tracking-tight">
+          Visuals of the Valley
+        </h1>
+        <p class="text-sm text-text-secondary mt-4 leading-relaxed">
+          Traverse our eco-chalets, geothermal hot cauldrons, backcountry powder ski runs, and local culinary wonders through our curated bento image collection.
+        </p>
+      </header>
+
+      <!-- BENTO GRID -->
+      <section class="grid grid-cols-1 md:grid-cols-4 gap-4 auto-rows-[250px] md:auto-rows-[300px]">
+        
+        <!-- Grid Item 1 (Col span 2, Row span 2) - Large Mountain Landscape -->
+        <div class="group relative rounded-lg overflow-hidden border border-border-color bg-bg-secondary md:col-span-2 md:row-span-2 card-glow">
+          <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1200&q=80" 
+               alt="Misty Carpathian Mountains" 
+               class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" loading="lazy" />
+          <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-80 group-hover:opacity-90 transition-opacity"></div>
+          <div class="absolute bottom-6 left-6 right-6 flex flex-col justify-end space-y-2">
+            <span class="text-[10px] uppercase font-bold tracking-widest text-accent">Wilderness</span>
+            <h3 class="font-serif text-2xl lg:text-3xl font-bold text-white leading-tight">Chornohora Ridge Lines</h3>
+            <p class="text-xs text-white/75 line-clamp-2">Untouched alpine meadows standing high above the mist line of the Svydovets massif.</p>
+          </div>
+        </div>
+
+        <!-- Grid Item 2 (Col span 1, Row span 1) - Cabin -->
+        <div class="group relative rounded-lg overflow-hidden border border-border-color bg-bg-secondary md:col-span-1 md:row-span-1 card-glow">
+          <img src="../../assets/images/img2.jpg" 
+               alt="Cozy Wooden Cabin" 
+               class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" loading="lazy" />
+          <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-75"></div>
+          <div class="absolute bottom-4 left-4 flex flex-col">
+            <span class="text-[9px] uppercase font-bold tracking-widest text-accent">Lodging</span>
+            <h4 class="font-serif text-lg font-bold text-white">Eco A-Frame Chalet</h4>
+          </div>
+        </div>
+
+        <!-- Grid Item 3 (Col span 1, Row span 2) - Hot Tub Spa -->
+        <div class="group relative rounded-lg overflow-hidden border border-border-color bg-bg-secondary md:col-span-1 md:row-span-2 card-glow">
+          <img src="../../assets/images/img3.jpg" 
+               alt="Geothermal Spa cauldrons" 
+               class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" loading="lazy" />
+          <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-80"></div>
+          <div class="absolute bottom-6 left-6 flex flex-col space-y-2">
+            <span class="text-[10px] uppercase font-bold tracking-widest text-accent">Wellness</span>
+            <h3 class="font-serif text-xl font-bold text-white leading-tight">Traditional Geothermal 'Chan' Cauldrons</h3>
+            <p class="text-xs text-white/70 line-clamp-3">Ancient open-fire steam baths filled with wild Carpathian spruce needles and thermal spring waters.</p>
+          </div>
+        </div>
+
+        <!-- Grid Item 4 (Col span 2, Row span 1) - Dining -->
+        <div class="group relative rounded-lg overflow-hidden border border-border-color bg-bg-secondary md:col-span-2 md:row-span-1 card-glow">
+          <img src="../../assets/images/img1.jpg" 
+               alt="Gourmet Hutsul Dish" 
+               class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" loading="lazy" />
+          <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-75"></div>
+          <div class="absolute bottom-4 left-6 right-6 flex items-center justify-between">
+            <div class="flex flex-col">
+              <span class="text-[9px] uppercase font-bold tracking-widest text-accent">Gastronomy</span>
+              <h4 class="font-serif text-lg font-bold text-white">Misty Valley Cuisine</h4>
+            </div>
+            <span class="text-xs text-white/60">Farm-To-Table</span>
+          </div>
+        </div>
+
+        <!-- Grid Item 5 (Col span 1, Row span 1) - Skiing -->
+        <div class="group relative rounded-lg overflow-hidden border border-border-color bg-bg-secondary md:col-span-1 md:row-span-1 card-glow">
+          <img src="../../assets/images/img5.jpg " 
+               alt="Backcountry freeriding" 
+               class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" loading="lazy" />
+          <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-75"></div>
+          <div class="absolute bottom-4 left-4 flex flex-col">
+            <span class="text-[9px] uppercase font-bold tracking-widest text-accent">Adventure</span>
+            <h4 class="font-serif text-lg font-bold text-white">Backcountry Powder Slopes</h4>
+          </div>
+        </div>
+
+        <!-- Grid Item 6 (Col span 1, Row span 1) - Forest Hike -->
+        <div class="group relative rounded-lg overflow-hidden border border-border-color bg-bg-secondary md:col-span-1 md:row-span-1 card-glow">
+          <img src="https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=600&q=80" 
+               alt="Pine trees" 
+               class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" loading="lazy" />
+          <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-75"></div>
+          <div class="absolute bottom-4 left-4 flex flex-col">
+            <span class="text-[9px] uppercase font-bold tracking-widest text-accent">Fauna & Flora</span>
+            <h4 class="font-serif text-lg font-bold text-white">Primeval Pine Trails</h4>
+          </div>
+        </div>
+
+        <!-- Grid Item 7 (Col span 2, Row span 1) - Helicopter Flight -->
+        <div class="group relative rounded-lg overflow-hidden border border-border-color bg-bg-secondary md:col-span-2 md:row-span-1 card-glow">
+          <img src="../../assets/images/hero6.jpeg" 
+               alt="Helicopter flight" 
+               class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" loading="lazy" />
+          <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-75"></div>
+          <div class="absolute bottom-4 left-6 right-6 flex items-center justify-between">
+            <div class="flex flex-col">
+              <span class="text-[9px] uppercase font-bold tracking-widest text-accent">Charter Flight</span>
+              <h4 class="font-serif text-lg font-bold text-white">Scenic Mountaintop Sunset Tours</h4>
+            </div>
+            <i data-lucide="plane" class="w-5 h-5 text-accent"></i>
+          </div>
+        </div>
+
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Shared Footer Placeholder -->
+  <div id="footer-placeholder" data-path-prefix="../../"></div>
+
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="../../src/js/data.js"></script>
+  <script src="../../src/js/navbar.js"></script>
+  <script src="../../src/js/blog.js"></script>
+</body>
+</html>

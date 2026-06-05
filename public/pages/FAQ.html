@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Frequently Asked Questions - Carpathian Resort</title>
+  <link rel="icon" href="../../assets/images/favicon.png">
+  <meta name="description" content="Find answers about cabin accommodations, spa operations, ski passes, and travel options to Dragobrat.">
+  
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            bg: {
+              primary: 'var(--bg-primary)',
+              secondary: 'var(--bg-secondary)',
+              tertiary: 'var(--bg-tertiary)',
+            },
+            text: {
+              primary: 'var(--text-primary)',
+              secondary: 'var(--text-secondary)',
+            },
+            accent: {
+              DEFAULT: 'var(--accent)',
+              hover: 'var(--accent-hover)',
+            },
+            border: {
+              color: 'var(--border-color)',
+            }
+          },
+          fontFamily: {
+            serif: ['Cormorant Garamond', 'serif'],
+            sans: ['Inter', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <link rel="stylesheet" href="../../src/css/style.css">
+</head>
+<body class="transition-colors duration-400">
+
+  <!-- Shared Navbar Placeholder -->
+  <div id="navbar-placeholder" data-path-prefix="../../"></div>
+
+  <!-- FAQ MAIN CONTENT -->
+  <main class="relative py-16 px-6 lg:px-12 bg-bg-primary">
+    <div class="dot-grid z-0"></div>
+
+    <div class="max-w-4xl mx-auto relative z-10">
+      
+      <!-- BREADCRUMBS -->
+      <nav class="flex items-center gap-2 text-xs text-text-secondary mb-8 uppercase tracking-widest" aria-label="Breadcrumb">
+        <a href="../../index.html" class="hover:text-accent">Home</a>
+        <i data-lucide="chevron-right" class="w-3 h-3"></i>
+        <span class="text-text-primary">FAQ</span>
+      </nav>
+
+      <!-- HEAD -->
+      <header class="mb-12">
+        <span class="text-xs uppercase font-bold tracking-widest text-accent mb-3 block">Resort Knowledge Base</span>
+        <h1 class="font-serif text-5xl font-bold text-text-primary tracking-tight">
+          General FAQ
+        </h1>
+        <p class="text-sm text-text-secondary mt-4 leading-relaxed">
+          Frequently asked questions about booking, travel options to Dragobrat, weather checks, and resort rules.
+        </p>
+      </header>
+
+      <!-- FAQ ACCORDION -->
+      <section class="card-glow rounded-lg bg-bg-secondary p-6 lg:p-8 border border-border-color space-y-4">
+        
+        <!-- Accordion Item 1 -->
+        <div class="border-b border-border-color/80 pb-4">
+          <button onclick="toggleAccordion('faq-0')" class="w-full flex items-center justify-between text-left font-serif text-lg font-semibold text-text-primary hover:text-accent transition-colors" aria-expanded="false" id="faq-btn-0">
+            <span>How do I reach the resort from Lviv or Ivano-Frankivsk?</span>
+            <i data-lucide="chevron-down" class="w-5 h-5 text-text-secondary transition-transform duration-300" id="faq-icon-0"></i>
+          </button>
+          <div class="hidden mt-3 text-sm text-text-secondary" id="faq-panel-0">
+            <p>You can catch a train or shuttle to Yasinya village. Since the road from Yasinya up to Dragobrat valley is extremely rugged and requires 4x4 heavy-clearance vehicles, we offer shuttle transfers for our guests in custom-built off-road vehicles. Direct helicopter transfers from Lviv airport can also be chartered.</p>
+          </div>
+        </div>
+
+        <!-- Accordion Item 2 -->
+        <div class="border-b border-border-color/80 py-4">
+          <button onclick="toggleAccordion('faq-1')" class="w-full flex items-center justify-between text-left font-serif text-lg font-semibold text-text-primary hover:text-accent transition-colors" aria-expanded="false" id="faq-btn-1">
+            <span>Is the geothermal hot pool open year-round?</span>
+            <i data-lucide="chevron-down" class="w-5 h-5 text-text-secondary transition-transform duration-300" id="faq-icon-1"></i>
+          </button>
+          <div class="hidden mt-3 text-sm text-text-secondary" id="faq-panel-1">
+            <p>Yes. Our signature wood-fired Chan cauldrons and main geothermal pools run in all seasons. Bathing in a hot mineral cauldron while snow falls around you is our most popular winter experience.</p>
+          </div>
+        </div>
+
+        <!-- Accordion Item 3 -->
+        <div class="border-b border-border-color/80 py-4">
+          <button onclick="toggleAccordion('faq-2')" class="w-full flex items-center justify-between text-left font-serif text-lg font-semibold text-text-primary hover:text-accent transition-colors" aria-expanded="false" id="faq-btn-2">
+            <span>Do I need to carry special avalanche safety gear?</span>
+            <i data-lucide="chevron-down" class="w-5 h-5 text-text-secondary transition-transform duration-300" id="faq-icon-2"></i>
+          </button>
+          <div class="hidden mt-3 text-sm text-text-secondary" id="faq-panel-2">
+            <p>If you are staying on the groomed commercial ski trails, standard gear is fine. For anyone venturing off-piste or doing backcountry touring, safety packs containing beacons, probes, and shovels are mandatory. You can hire this equipment at our front desk.</p>
+          </div>
+        </div>
+
+        <!-- Accordion Item 4 -->
+        <div class="pt-4">
+          <button onclick="toggleAccordion('faq-3')" class="w-full flex items-center justify-between text-left font-serif text-lg font-semibold text-text-primary hover:text-accent transition-colors" aria-expanded="false" id="faq-btn-3">
+            <span>Can non-guests dine at the restaurant or book the spa?</span>
+            <i data-lucide="chevron-down" class="w-5 h-5 text-text-secondary transition-transform duration-300" id="faq-icon-3"></i>
+          </button>
+          <div class="hidden mt-3 text-sm text-text-secondary" id="faq-panel-3">
+            <p>Yes, but external guests must secure bookings at least 24 hours in advance due to prioritized scheduling for cabin guests. Reach out to our concierge team directly to check availability.</p>
+          </div>
+        </div>
+
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Shared Footer Placeholder -->
+  <div id="footer-placeholder" data-path-prefix="../../"></div>
+
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="../../src/js/data.js"></script>
+  <script src="../../src/js/navbar.js"></script>
+  
+  <script>
+    // Local accordion triggers for the page
+    function toggleAccordion(id) {
+      const index = id.split("-")[1];
+      const panel = document.getElementById(`faq-panel-${index}`);
+      const icon = document.getElementById(`faq-icon-${index}`);
+      const btn = document.getElementById(`faq-btn-${index}`);
+
+      if (panel && icon && btn) {
+        const isHidden = panel.classList.contains("hidden");
+        if (isHidden) {
+          panel.classList.remove("hidden");
+          icon.classList.add("rotate-180");
+          btn.setAttribute("aria-expanded", "true");
+        } else {
+          panel.classList.add("hidden");
+          icon.classList.remove("rotate-180");
+          btn.setAttribute("aria-expanded", "false");
+        }
+      }
+    }
+  </script>
+</body>
+</html>

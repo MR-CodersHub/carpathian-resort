@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Winter Season 2026 Bookings Launching Soon - Carpathian Resort</title>
+  <link rel="icon" href="../../assets/images/favicon.png">
+  
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            bg: {
+              primary: 'var(--bg-primary)',
+              secondary: 'var(--bg-secondary)',
+              tertiary: 'var(--bg-tertiary)',
+            },
+            text: {
+              primary: 'var(--text-primary)',
+              secondary: 'var(--text-secondary)',
+            },
+            accent: {
+              DEFAULT: 'var(--accent)',
+              hover: 'var(--accent-hover)',
+            },
+            border: {
+              color: 'var(--border-color)',
+            }
+          },
+          fontFamily: {
+            serif: ['Cormorant Garamond', 'serif'],
+            sans: ['Inter', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <link rel="stylesheet" href="../../src/css/style.css">
+</head>
+<body class="transition-colors duration-400">
+
+
+  <!-- MAIN WRAPPER -->
+  <main class="relative min-h-[75vh] flex items-center justify-center py-16 px-6 bg-bg-primary overflow-hidden">
+    <div class="dot-grid z-0"></div>
+
+    <div class="relative z-10 text-center max-w-2xl mx-auto space-y-10">
+      
+      <div class="space-y-4">
+        <span class="inline-block px-3 py-1 rounded bg-accent/20 border border-accent/40 text-accent text-xs font-bold tracking-widest uppercase">
+          Winter 2026/27 Bookings
+        </span>
+        <h1 class="font-serif text-5xl lg:text-6xl font-bold text-text-primary tracking-tight leading-tight">
+          Launching Soon
+        </h1>
+        <p class="text-sm text-text-secondary max-w-md mx-auto leading-relaxed">
+          We are currently upgrading our off-grid solar-thermal networks and expanding our ski lodges. The portal will open shortly.
+        </p>
+      </div>
+
+      <!-- Live JS Countdown Clock -->
+      <div class="grid grid-cols-4 gap-4 max-w-sm mx-auto">
+        <div class="bg-bg-secondary border border-border-color p-4 rounded text-center">
+          <span id="timer-days" class="font-serif text-3xl font-bold text-accent">--</span>
+          <p class="text-[9px] uppercase tracking-widest text-text-secondary mt-1">Days</p>
+        </div>
+        <div class="bg-bg-secondary border border-border-color p-4 rounded text-center">
+          <span id="timer-hours" class="font-serif text-3xl font-bold text-accent">--</span>
+          <p class="text-[9px] uppercase tracking-widest text-text-secondary mt-1">Hrs</p>
+        </div>
+        <div class="bg-bg-secondary border border-border-color p-4 rounded text-center">
+          <span id="timer-minutes" class="font-serif text-3xl font-bold text-accent">--</span>
+          <p class="text-[9px] uppercase tracking-widest text-text-secondary mt-1">Mins</p>
+        </div>
+        <div class="bg-bg-secondary border border-border-color p-4 rounded text-center">
+          <span id="timer-seconds" class="font-serif text-3xl font-bold text-accent">--</span>
+          <p class="text-[9px] uppercase tracking-widest text-text-secondary mt-1">Secs</p>
+        </div>
+      </div>
+
+      <!-- Newsletter subscription -->
+      <div class="max-w-md mx-auto bg-bg-secondary border border-border-color p-6 rounded text-left space-y-4">
+        <h4 class="font-serif text-lg font-bold text-text-primary">Subscribe for Launch Announcements</h4>
+        <p class="text-xs text-text-secondary leading-relaxed">Be the first to secure prime chalet availability before the winter snowfall starts.</p>
+        <form class="flex gap-2" id="coming-soon-notify-form">
+          <input type="email" id="notify-email" placeholder="explorer@alpine.com" required 
+            class="w-full px-4 py-2 text-xs bg-bg-primary text-text-primary rounded border border-border-color focus:border-accent focus:outline-none" />
+          <button type="submit" class="px-4 py-2 bg-accent text-bg-primary font-bold text-xs uppercase tracking-wider rounded hover:bg-accent-hover transition-colors">
+            Notify
+          </button>
+        </form>
+      </div>
+
+    </div>
+  </main>
+
+
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="../../src/js/data.js"></script>
+  <script src="../../src/js/navbar.js"></script>
+  
+  <!-- Countdown Timer script -->
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      // Countdown to December 1st, 2026
+      const targetDate = new Date("December 1, 2026 00:00:00").getTime();
+
+      const timer = setInterval(() => {
+        const now = new Date().getTime();
+        const difference = targetDate - now;
+
+        if (difference < 0) {
+          clearInterval(timer);
+          document.getElementById("timer-days").textContent = "00";
+          document.getElementById("timer-hours").textContent = "00";
+          document.getElementById("timer-minutes").textContent = "00";
+          document.getElementById("timer-seconds").textContent = "00";
+          return;
+        }
+
+        const days = Math.floor(difference / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((difference % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        const minutes = Math.floor((difference % (1000 * 60 * 60)) / (1000 * 60));
+        const seconds = Math.floor((difference % (1000 * 60)) / 1000);
+
+        document.getElementById("timer-days").textContent = days.toString().padStart(2, '0');
+        document.getElementById("timer-hours").textContent = hours.toString().padStart(2, '0');
+        document.getElementById("timer-minutes").textContent = minutes.toString().padStart(2, '0');
+        document.getElementById("timer-seconds").textContent = seconds.toString().padStart(2, '0');
+      }, 1000);
+
+      const notifyForm = document.getElementById("coming-soon-notify-form");
+      if (notifyForm) {
+        notifyForm.addEventListener("submit", (e) => {
+          e.preventDefault();
+          const email = document.getElementById("notify-email").value;
+          if (window.logRecentActivity) {
+            window.logRecentActivity("Coming Soon Notification Registration", `Registered email: ${email}`);
+          }
+          if (window.showToast) {
+            window.showToast("Email Saved!", "We will alert you when winter bookings open.", "success");
+          }
+          notifyForm.reset();
+        });
+      }
+    });
+  </script>
+</body>
+</html>
