@@ -1,10 +1,16 @@
 document.addEventListener("DOMContentLoaded", () => {
-  // Inject Navbar and Footer
+  // Inject Navbar, Footer, and Extra Sections
   injectNavbar();
   injectFooter();
+  injectExtraSections();
   initTheme();
   initDropdowns();
   initMobileMenu();
+  
+  // Initialize scroll animations
+  setTimeout(() => {
+    initScrollReveal();
+  }, 150);
 });
 
 function getPrefix() {
@@ -13,7 +19,6 @@ function getPrefix() {
     return navPlaceholder.getAttribute("data-path-prefix") || "";
   }
   
-  // Dynamically compute path prefix based on URL folder depth if placeholder is missing
   const currentPath = window.location.pathname;
   if (currentPath.includes("/public/pages/")) {
     return "../../";
@@ -28,7 +33,6 @@ function getPrefix() {
 function injectNavbar() {
   let placeholder = document.getElementById("navbar-placeholder");
   
-  // Auto-inject placeholder wrapper if the page doesn't have one
   if (!placeholder) {
     placeholder = document.createElement("div");
     placeholder.id = "navbar-placeholder";
@@ -40,7 +44,6 @@ function injectNavbar() {
   const prefix = getPrefix();
   const currentUser = JSON.parse(localStorage.getItem("currentUser") || "null");
 
-  // Determine active page and if it is a "no navlinks" page
   const currentPath = window.location.pathname.toLowerCase();
   
   const isNoLinksPage = 
@@ -78,7 +81,7 @@ function injectNavbar() {
             </a>
           </div>
 
-          <!-- Main Desktop Links (Only shown when not on auth, dashboard, 404, or coming-soon pages) -->
+          <!-- Main Desktop Links -->
           ${
             !isNoLinksPage
               ? `
@@ -157,7 +160,7 @@ function injectNavbar() {
               </div>
             </div>
 
-            <!-- Mobile Menu Toggle Button (Only if links are present) -->
+            <!-- Mobile Menu Toggle Button -->
             ${
               !isNoLinksPage
                 ? `
@@ -171,7 +174,7 @@ function injectNavbar() {
         </div>
       </div>
 
-      <!-- Mobile Dropdown Links (Only shown when not on no-links pages) -->
+      <!-- Mobile Dropdown Links -->
       ${
         !isNoLinksPage
           ? `
@@ -266,17 +269,12 @@ function injectFooter() {
   placeholder.innerHTML = footerHtml;
   lucide.createIcons();
 
-  // Attach newsletter form event listener
   const form = document.getElementById("newsletter-form-footer");
   if (form) {
     form.addEventListener("submit", (e) => {
       e.preventDefault();
       const email = document.getElementById("newsletter-email").value;
-      
-      // Log event to user activities
       logRecentActivity("Newsletter subscription", `Subscribed email: ${email}`);
-
-      // Show success toast
       showToast("Thank you!", "You've successfully subscribed to our newsletter.", "success");
       form.reset();
     });
@@ -288,7 +286,6 @@ function initTheme() {
   const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
   const toggleBtn = document.getElementById("theme-toggle-btn");
 
-  // Determine current class state (Default is Dark mode, i.e., no light class)
   const isLight = currentTheme === "light" || (!currentTheme && !prefersDark);
 
   if (isLight) {
@@ -340,7 +337,6 @@ function initDropdowns() {
     });
   }
 
-  // Handle logout button
   const logoutBtn = document.getElementById("logout-btn");
   if (logoutBtn) {
     logoutBtn.addEventListener("click", () => {
@@ -383,7 +379,6 @@ function logRecentActivity(action, details) {
     timestamp: new Date().toLocaleTimeString() + " " + new Date().toLocaleDateString()
   };
   logs.unshift(newLog);
-  // Keep only last 50 activities
   localStorage.setItem("recentActivities", JSON.stringify(logs.slice(0, 50)));
 }
 
@@ -422,10 +417,8 @@ function showToast(title, message, type = "success") {
   container.appendChild(toast);
   lucide.createIcons();
 
-  // Trigger browser paint to animate
   setTimeout(() => toast.classList.add("show"), 10);
 
-  // Auto-dismiss after 4 seconds
   setTimeout(() => {
     toast.classList.remove("show");
     setTimeout(() => toast.remove(), 300);
@@ -433,3 +426,131 @@ function showToast(title, message, type = "success") {
 }
 
 window.showToast = showToast;
+
+// ==========================================
+// SCROLL REVEAL INTERSECTION OBSERVER
+// ==========================================
+function initScrollReveal() {
+  const elements = document.querySelectorAll(
+    "section:not(.relative.min-h-\\[90vh\\]):not(.relative.min-h-\\[85vh\\]), .card-glow, #services-cards-container > div, #blog-cards-container > article, form"
+  );
+  
+  const observer = new IntersectionObserver((entries, obs) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("visible");
+        obs.unobserve(entry.target);
+      }
+    });
+  }, {
+    threshold: 0.20
+  });
+
+  const grids = document.querySelectorAll(".grid");
+  grids.forEach(grid => {
+    const cls = grid.className;
+    if (cls.includes("grid-cols-3") || cls.includes("md:grid-cols-3") || cls.includes("lg:grid-cols-3")) {
+      Array.from(grid.children).forEach((child, index) => {
+        const staggerIndex = index % 3;
+        const delay = staggerIndex * 0.1;
+        child.style.transitionDelay = `${delay}s`;
+      });
+    }
+  });
+
+  elements.forEach(el => {
+    el.classList.add("scroll-reveal");
+    observer.observe(el);
+  });
+}
+
+window.initScrollReveal = initScrollReveal;
+
+// ==========================================
+// 3 MORE SECTIONS DYNAMIC INJECTOR
+// ==========================================
+function injectExtraSections() {
+  const path = window.location.pathname.toLowerCase();
+  
+  const isExcluded = 
+    path.includes("404.html") ||
+    path.includes("faq.html") ||
+    path.includes("coming-soon.html") ||
+    path.includes("privacy-policy.html") ||
+    path.includes("login.html") ||
+    path.includes("terms-of-service.html") ||
+    path.includes("signup.html") ||
+    path.includes("admin-dashboard.html") ||
+    path.includes("user-dashboard.html");
+
+  if (isExcluded) return;
+
+  const main = document.querySelector("main");
+  if (!main) return;
+
+  const extraHtml = `
+    <!-- Section 1: Alpine Activities Staggered Deck -->
+    <section class="py-20 border-t border-border-color bg-bg-secondary/10">
+      <div class="max-w-7xl mx-auto px-6 lg:px-8">
+        <div class="text-center max-w-xl mx-auto mb-12">
+          <span class="text-xs uppercase font-bold tracking-widest text-accent mb-2 block">Alpine Adventures</span>
+          <h3 class="font-serif text-3xl font-bold text-text-primary">Seasonal Mountain Guide</h3>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div class="card-glow p-6 bg-bg-secondary border border-border-color rounded space-y-3">
+            <i data-lucide="snowflake" class="w-8 h-8 text-accent"></i>
+            <h4 class="font-serif text-xl font-bold text-text-primary">Winter Powder</h4>
+            <p class="text-xs text-text-secondary">Skiing & freeride touring on Mount Stih from November to May.</p>
+          </div>
+          <div class="card-glow p-6 bg-bg-secondary border border-border-color rounded space-y-3">
+            <i data-lucide="leaf" class="w-8 h-8 text-accent"></i>
+            <h4 class="font-serif text-xl font-bold text-text-primary">Spring Foraging</h4>
+            <p class="text-xs text-text-secondary">Harvesting wild Carpathian mushrooms, elderberries, and pine herbs.</p>
+          </div>
+          <div class="card-glow p-6 bg-bg-secondary border border-border-color rounded space-y-3">
+            <i data-lucide="compass" class="w-8 h-8 text-accent"></i>
+            <h4 class="font-serif text-xl font-bold text-text-primary">Summer Ridgelines</h4>
+            <p class="text-xs text-text-secondary">Guided multi-day treks along the high Chornohora biosafari peaks.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: Sustainability Bar -->
+    <section class="py-16 border-t border-border-color bg-bg-secondary/40">
+      <div class="max-w-7xl mx-auto px-6 lg:px-8 grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
+        <div class="space-y-1">
+          <h4 class="font-serif text-3xl font-bold text-accent">0% Carbon</h4>
+          <p class="text-[10px] uppercase tracking-widest text-text-secondary">Operational Footprint</p>
+        </div>
+        <div class="space-y-1 border-y md:border-y-0 md:border-x border-border-color/50 py-4 md:py-0">
+          <h4 class="font-serif text-3xl font-bold text-accent">100% Local</h4>
+          <p class="text-[10px] uppercase tracking-widest text-text-secondary">Artisan & Shepherd Backing</p>
+        </div>
+        <div class="space-y-1">
+          <h4 class="font-serif text-3xl font-bold text-accent">1,707m</h4>
+          <p class="text-[10px] uppercase tracking-widest text-text-secondary">Summit elevation base</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Weather Broadcast Coordinate banner -->
+    <section class="py-12 border-t border-border-color bg-bg-primary relative overflow-hidden">
+      <div class="max-w-7xl mx-auto px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-6 text-xs text-text-secondary tracking-wider uppercase font-medium">
+        <div class="flex items-center gap-2">
+          <span class="w-2 h-2 rounded-full bg-green-500 animate-pulse"></span>
+          <span>Base Station Broadcast: Active</span>
+        </div>
+        <div class="flex flex-wrap items-center gap-6 justify-center">
+          <span>Stih Peak: -1°C</span>
+          <span>Snowpack: 152 cm</span>
+          <span>Wind: 14 km/h NW</span>
+        </div>
+        <div>Coords: 48.2494° N, 24.2386° E</div>
+      </div>
+    </section>
+  `;
+
+  main.insertAdjacentHTML("beforeend", extraHtml);
+  lucide.createIcons();
+}

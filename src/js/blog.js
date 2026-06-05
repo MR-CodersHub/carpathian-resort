@@ -60,6 +60,11 @@ function initServiceList() {
       .join("");
 
     lucide.createIcons();
+
+    // Trigger animations after dynamic items render
+    if (window.initScrollReveal) {
+      window.initScrollReveal();
+    }
   }
 
   function updateCategoryActiveState() {
@@ -170,6 +175,11 @@ function initBlogList() {
       .join("");
 
     lucide.createIcons();
+
+    // Trigger animations after dynamic items render
+    if (window.initScrollReveal) {
+      window.initScrollReveal();
+    }
   }
 
   function updateCategoryActiveState() {
@@ -328,6 +338,11 @@ function initServiceDetail() {
       .join("");
 
     lucide.createIcons();
+
+    // Trigger animations after dynamic details render
+    if (window.initScrollReveal) {
+      window.initScrollReveal();
+    }
   }, 600);
 }
 
@@ -425,5 +440,10 @@ function initBlogDetail() {
     }
 
     lucide.createIcons();
+
+    // Trigger animations after dynamic details render
+    if (window.initScrollReveal) {
+      window.initScrollReveal();
+    }
   }, 600);
 }
